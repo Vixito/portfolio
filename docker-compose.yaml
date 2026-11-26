@@ -41,7 +41,7 @@ services:
     container_name: radio-cloudflared
     image: cloudflare/cloudflared:latest
     restart: unless-stopped
-    command: tunnel run
+    command: tunnel --protocol http2 run
     environment:
       - TUNNEL_TOKEN=${CLOUDFLARED_TOKEN}
     networks:
